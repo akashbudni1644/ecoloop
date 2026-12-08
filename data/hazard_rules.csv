@@ -1,0 +1,8 @@
+device,hazard,advice,recoverable_materials
+phone,medium,Remove SIM and wipe data. Keep the battery intact.,copper gold lithium
+laptop,medium,Wipe data. Do not break the screen or battery.,aluminium copper gold
+charger,low,Bundle cables together.,copper
+battery,high,Fire risk. Tape terminals and store alone in a dry place.,lithium cobalt
+tv,high,Do not open. Screens may contain lead or mercury.,glass copper lead
+printer,medium,Remove ink or toner cartridges first.,plastic copper
+other,medium,Keep dry and unbroken until pickup.,mixed metals

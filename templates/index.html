@@ -1,0 +1,16 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EcoLoop</title>
+<style>body{font-family:system-ui;max-width:560px;margin:2rem auto;padding:0 1rem}label{display:block;margin:.8rem 0 .2rem}
+input,select{width:100%;padding:.5rem}button{margin-top:1rem;padding:.6rem 1.2rem}.card{background:#eef7ee;padding:1rem;border-radius:8px;margin-top:1.5rem}</style>
+<h1>EcoLoop</h1><p>Book an e-waste pickup. <a href="/dashboard">Hotspot dashboard</a></p>
+<form method="post" enctype="multipart/form-data">
+<label>Photo of the device</label><input type="file" name="photo" accept="image/*">
+<label>Device type (optional, overrides the photo guess)</label>
+<select name="device"><option value="">auto-detect</option>{% for d in devices %}<option>{{d}}</option>{% endfor %}</select>
+<label>Address</label><input name="address" placeholder="Your address">
+<label>Pickup slot</label><select name="slot"><option>morning</option><option>afternoon</option><option>evening</option></select>
+<button>Book pickup</button></form>
+{% if result %}<div class="card"><h3>Pickup booked ({{result.slot}})</h3>
+<p><b>Device:</b> {{result.device}}{% if result.confidence is not none %} (confidence {{'%.0f'|format(result.confidence*100)}}%){% endif %}</p>
+<p><b>Hazard:</b> {{result.hazard}}</p><p><b>Advice:</b> {{result.advice}}</p>
+<p><b>Recoverable:</b> {{result.materials}}</p><p><b>Reward points:</b> {{result.points}}</p></div>{% endif %}

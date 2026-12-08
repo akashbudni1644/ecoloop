@@ -1,0 +1,8 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EcoLoop dashboard</title>
+<style>body{font-family:system-ui;max-width:640px;margin:2rem auto;padding:0 1rem}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #ddd;padding:.4rem;text-align:left}</style>
+<h1>Hotspot dashboard</h1><p><a href="/">Back</a> · New bookings this session: {{bookings}}</p>
+<h3>Pickup clusters (sample data)</h3>
+<table><tr><th>Cluster</th><th>Requests</th><th>Items</th><th>Centre (lat, lon)</th></tr>
+{% for r in summary %}<tr><td>{{r.cluster}}</td><td>{{r.requests}}</td><td>{{r['items']}}</td><td>{{r.lat}}, {{r.lon}}</td></tr>{% endfor %}</table>
+<h3>Items by device type</h3><table>{% for d,q in by_device %}<tr><td>{{d}}</td><td>{{q}}</td></tr>{% endfor %}</table>
