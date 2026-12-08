@@ -71,7 +71,7 @@ python app.py                       # open http://127.0.0.1:5000
 ```
 Pages: `/` (book a pickup) and `/dashboard` (hotspot summary).
 
-## Prototype status (honest note)
+## Prototype status 
 - **Working:** hazard rules, pickup booking form, K-Means clustering with greedy stop ordering, dashboard (on sample data).
 - **Demo stand-in:** without a trained model, device identification falls back to the file name or the dropdown. `model/train_classifier.py` shows how to train the real MobileNetV2 classifier in Google Colab; save it as `model/ecoloop_model.keras` and the app uses it automatically.
 - **Planned:** real map routing, QR tracking, SMS alerts, reward redemption.
