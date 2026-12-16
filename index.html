@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EcoLoop: Smart E-Waste Collection</title>
+<style>
+:root{--g:#146c43;--bg:#f5f8f5;--ink:#17231c;--mute:#5a6b60}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+nav{position:sticky;top:0;background:var(--g);padding:10px 16px;display:flex;gap:16px;overflow-x:auto;white-space:nowrap}
+nav a{color:#fff;text-decoration:none;font-size:14px}
+header{background:var(--g);color:#fff;padding:36px 16px;text-align:center}
+header h1{margin:0;font-size:34px}header p{margin:8px auto 18px;max-width:480px}
+.btn{display:inline-block;background:#fff;color:var(--g);padding:11px 22px;border-radius:8px;text-decoration:none;font-weight:600;border:0;font-size:16px}
+main{max-width:680px;margin:0 auto;padding:0 16px}
+section{padding-top:56px;margin-top:-20px}
+h2{color:var(--g);margin-bottom:10px}
+.card{background:#fff;border:1px solid #dde7df;border-radius:12px;padding:16px;margin:10px 0}
+.card h3{margin:0 0 4px;font-size:16px}.card p{margin:0}
+label{display:block;margin:12px 0 4px;font-weight:600;font-size:14px}
+input,select{width:100%;padding:11px;border:1px solid #bccbc0;border-radius:8px;font-size:16px;background:#fff;color:var(--ink)}
+form .btn{width:100%;margin-top:16px;background:var(--g);color:#fff}
+#preview{max-width:100%;max-height:220px;border-radius:8px;margin-top:8px;display:none}
+.tag{display:inline-block;padding:2px 10px;border-radius:99px;font-size:13px;font-weight:600}
+.low{background:#d9f2df}.medium{background:#fdebc0}.high{background:#f9d2cf}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stats div{background:#fff;border:1px solid #dde7df;border-radius:12px;padding:10px;text-align:center}
+.stats b{display:block;font-size:24px;color:var(--g)}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:7px 4px;border-bottom:1px solid #e3ebe4;text-align:left}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+svg{width:100%;height:auto;display:block}
+.bar{display:grid;grid-template-columns:70px 1fr 28px;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.bar i{display:block;height:14px;background:var(--g);border-radius:4px}
+footer{text-align:center;color:var(--mute);font-size:13px;padding:30px 16px}
+.note{color:var(--mute);font-size:13px}
+</style>
+</head>
+<body>
+<nav><a href="#problem">Problem</a><a href="#solution">Solution</a><a href="#how">How it works</a><a href="#book">Book pickup</a><a href="#dashboard">Dashboard</a><a href="#impact">Impact</a></nav>
+<header><h1>♻️ EcoLoop</h1><p>Smart e-waste collection and recycling. Give your old devices a safe second loop.</p><a class="btn" href="#book">Book a pickup</a></header>
+<main>
+<section id="problem"><h2>The problem</h2>
+<p>Old phones, chargers, laptops and batteries are often stored at home, thrown in the bin, or sold to informal dealers who burn or acid-leach them.</p>
+<div class="card"><h3>☠️ Toxic pollution</h3><p>Lead, mercury and cadmium get into soil, water and air.</p></div>
+<div class="card"><h3>💰 Wasted resources</h3><p>Recoverable copper, gold and cobalt are lost.</p></div>
+<div class="card"><h3>❓ No easy way out</h3><p>People don't know where to dispose of e-waste, collection is irregular, and recyclers can't see where it is piling up.</p></div></section>
+
+<section id="solution"><h2>Our solution</h2>
+<p>EcoLoop connects households, collection drives and authorised recyclers.</p>
+<div class="card"><h3>📷 Identify</h3><p>Photograph the device and record what it is. Automatic recognition is planned.</p></div>
+<div class="card"><h3>⚠️ Stay safe</h3><p>See its hazard level and how to store it safely.</p></div>
+<div class="card"><h3>🚚 Cluster pickups</h3><p>Nearby requests are grouped, so trucks go where enough e-waste has built up.</p></div>
+<div class="card"><h3>🎁 Earn rewards</h3><p>Points encourage people to hand devices in.</p></div></section>
+
+<section id="how"><h2>How it works</h2>
+<div class="card"><h3>1. Input</h3><p>Device photo and type, address, time slot.</p></div>
+<div class="card"><h3>2. Processing</h3><p>Hazard rules by device type, and K-Means clustering of pickup locations.</p></div>
+<div class="card"><h3>3. Output</h3><p>Pickup booking, safety tips, reward points and a hotspot dashboard.</p></div>
+<p class="note">Technologies in the full design: Flask, MobileNetV2 (TensorFlow), scikit-learn K-Means, pandas, map APIs, QR tracking.</p></section>
+
+<section id="book"><h2>Book a pickup</h2>
+<form class="card" id="form">
+<label for="photo">Photo of the device (optional)</label><input id="photo" type="file" accept="image/*"><img id="preview" alt="Selected device">
+<label for="device">Device type</label><select id="device" required><option value="">Choose one</option></select>
+<label for="address">Address</label><input id="address" required placeholder="Your address">
+<label for="slot">Pickup slot</label><select id="slot"><option>Morning</option><option>Afternoon</option><option>Evening</option></select>
+<button class="btn">Book pickup</button>
+<p class="note">Demo only: no real pickup is scheduled, and your photo and address are not uploaded or saved.</p></form>
+<div id="result" aria-live="polite"></div></section>
+
+<section id="dashboard"><h2>Hotspot dashboard</h2>
+<p class="note">Made-up sample data. Pickup points are grouped into 3 clusters using K-Means.</p>
+<div class="stats"><div><b id="sReq"></b>requests</div><div><b id="sItems"></b>items</div><div><b id="sMine">0</b>your bookings</div></div>
+<div class="card"><h3>Pickup map</h3><svg id="map" viewBox="0 0 320 260" role="img" aria-label="Scatter plot of pickup locations by cluster"></svg><p class="note">Large circles mark cluster centres.</p></div>
+<div class="card"><table><thead><tr><th>Cluster</th><th>Requests</th><th>Items</th><th>Centre</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="card"><h3>Items by device</h3><div id="bars"></div></div></section>
+
+<section id="impact"><h2>Environmental benefits</h2>
+<div class="card"><ul><li>Less lead, mercury and cadmium in soil and groundwater</li><li>Cleaner air through less informal burning</li><li>Recovery of copper, gold, aluminium and cobalt, so less new mining</li><li>Lower transport emissions from clustered pickups</li><li>Better awareness and disposal habits</li></ul></div>
+<h2>Prototype status</h2>
+<div class="card"><p><b>Working:</b> hazard advice, demo booking form, K-Means clustering, dashboard on sample data.</p><p><b>Planned:</b> photo recognition, real map routing, QR tracking, SMS alerts, reward redemption.</p></div></section>
+</main>
+<footer>Environmental Studies and E-Waste Management (BCS508), Sem V ISE/CSE<br><a href="https://github.com/akashbudni1644/ecoloop">Source code on GitHub</a></footer>
+<script>
+const RULES={"phone": ["medium", "Remove SIM and wipe data. Keep the battery intact.", "copper gold lithium"], "laptop": ["medium", "Wipe data. Do not break the screen or battery.", "aluminium copper gold"], "charger": ["low", "Bundle cables together.", "copper"], "battery": ["high", "Fire risk. Tape terminals and store alone in a dry place.", "lithium cobalt"], "tv": ["high", "Do not open. Screens may contain lead or mercury.", "glass copper lead"], "printer": ["medium", "Remove ink or toner cartridges first.", "plastic copper"], "other": ["medium", "Keep dry and unbroken until pickup.", "mixed metals"]}, PICKS=[[12.94595,77.62198,"phone",1],[13.02606,77.59899,"tv",1],[12.96166,77.59264,"laptop",1],[13.03399,77.60484,"phone",1],[13.03886,77.60775,"tv",3],[12.92439,77.61781,"tv",1],[12.93326,77.62548,"tv",2],[13.04339,77.58934,"tv",3],[13.02831,77.58734,"printer",1],[13.02523,77.58994,"printer",3],[12.94185,77.62367,"battery",2],[12.92916,77.61681,"laptop",1],[13.03101,77.59688,"charger",3],[12.93011,77.63602,"phone",3],[12.92716,77.62071,"battery",2],[12.98269,77.58446,"tv",3],[12.93136,77.6209,"battery",3],[12.92485,77.61475,"charger",2],[13.03974,77.58646,"printer",2],[13.03767,77.60135,"battery",2],[13.03306,77.60105,"phone",2],[12.92723,77.61531,"phone",1],[12.9263,77.61844,"battery",2],[12.96359,77.59224,"charger",1],[12.94394,77.61918,"battery",2],[13.04502,77.60799,"laptop",1],[12.96323,77.5984,"phone",2],[13.02818,77.59177,"laptop",2],[13.03266,77.59859,"laptop",3],[13.04661,77.60072,"printer",1]], COL=['#146c43','#d97706','#4f46e5'], $=id=>document.getElementById(id);
+for(const d in RULES) $('device').add(new Option(d==='tv'?'TV':d[0].toUpperCase()+d.slice(1),d));
+$('photo').onchange=e=>{const f=e.target.files[0];$('preview').style.display=f?'block':'none';if(f)$('preview').src=URL.createObjectURL(f)};
+const counts={};let mine=0;
+PICKS.forEach(p=>counts[p[2]]=(counts[p[2]]||0)+p[3]);
+function bars(){const max=Math.max(...Object.values(counts));$('bars').innerHTML=Object.entries(counts).sort((a,b)=>b[1]-a[1]).map(([d,q])=>`<div class="bar"><span>${d}</span><span><i style="width:${q/max*100}%"></i></span><b>${q}</b></div>`).join('')}
+function totals(){$('sItems').textContent=Object.values(counts).reduce((a,b)=>a+b,0);$('sReq').textContent=PICKS.length+mine;$('sMine').textContent=mine;bars()}
+$('form').onsubmit=e=>{e.preventDefault();const d=$('device').value,[hz,advice,mat]=RULES[d],pts={low:10,medium:20,high:30}[hz];
+mine++;counts[d]=(counts[d]||0)+1;totals();
+$('result').innerHTML=`<div class="card"><h3>✅ Demo booking confirmed: ${$('slot').value.toLowerCase()}</h3><p>Hazard: <span class="tag ${hz}">${hz}</span></p><p><b>Advice:</b> ${advice}</p><p><b>Recoverable:</b> ${mat.split(' ').join(', ')}</p><p><b>Reward points:</b> ${pts}</p></div>`;
+$('result').scrollIntoView({block:'nearest'})};
+function kmeans(P,k){const d=(a,b)=>(a[0]-b[0])**2+(a[1]-b[1])**2;let C=[P[0]];while(C.length<k)C.push(P.reduce((m,p)=>Math.min(...C.map(c=>d(p,c)))>Math.min(...C.map(c=>d(m,c)))?p:m));
+let L=[];for(let i=0;i<50;i++){L=P.map(p=>C.map(c=>d(p,c)).reduce((b,v,j,a)=>v<a[b]?j:b,0));C=C.map((c,j)=>{const g=P.filter((_,n)=>L[n]===j);return g.length?[0,1].map(x=>g.reduce((s,p)=>s+p[x],0)/g.length):c})}return{L,C}}
+const {L,C}=kmeans(PICKS,3);
+$('rows').innerHTML=C.map((c,j)=>{const g=PICKS.filter((_,n)=>L[n]===j);return`<tr><td><span class="dot" style="background:${COL[j]}"></span>${j+1}</td><td>${g.length}</td><td>${g.reduce((s,p)=>s+p[3],0)}</td><td>${c[0].toFixed(3)}, ${c[1].toFixed(3)}</td></tr>`}).join('');
+const ext=i=>[Math.min(...PICKS.map(p=>p[i])),Math.max(...PICKS.map(p=>p[i]))],[a,b]=ext(0),[c,e]=ext(1);
+const xy=p=>`cx="${20+(p[1]-c)/(e-c)*280}" cy="${240-(p[0]-a)/(b-a)*220}"`;
+$('map').innerHTML=C.map((p,j)=>`<circle ${xy(p)} r="18" fill="${COL[j]}" opacity=".2"/>`).join('')+PICKS.map((p,n)=>`<circle ${xy(p)} r="4" fill="${COL[L[n]]}"/>`).join('');
+totals();
+</script>
+</body>
+</html>
